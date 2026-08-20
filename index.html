@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Análise do dispositivo 📱</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 15px;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background:
+        linear-gradient(
+            120deg,
+            #050505,
+            #181818,
+            #302050,
+            #050505
+        );
+
+    color: white;
+
+    overflow: hidden;
+}
+
+.painel {
+    width: 100%;
+    max-width: 450px;
+
+    padding: 35px 25px;
+
+    background: rgba(20, 20, 20, 0.96);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: 22px;
+
+    text-align: center;
+
+    box-shadow:
+        0 20px 60px
+        rgba(0, 0, 0, 0.5);
+}
+
+h1 {
+    font-size: 27px;
+    margin: 0 0 15px;
+}
+
+p {
+    color: #bbbbbb;
+    line-height: 1.5;
+}
+
+button {
+    border: none;
+
+    border-radius: 12px;
+
+    padding: 14px 24px;
+
+    margin-top: 20px;
+
+    background: #ff3f87;
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+
+    transition:
+        transform 0.15s ease;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+#analise {
+    display: none;
+}
+
+.barra {
+    width: 100%;
+
+    height: 16px;
+
+    margin: 25px 0 15px;
+
+    background: #333;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+.progresso {
+    width: 0%;
+
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff0080,
+            #7928ff,
+            #00c6ff
+        );
+
+    transition:
+        width 0.8s ease;
+}
+
+#status {
+    min-height: 25px;
+
+    color: #dddddd;
+
+    font-size: 15px;
+
+    transition:
+        opacity 0.5s ease;
+}
+
+#resultado {
+    display: none;
+}
+
+.compatibilidade {
+    font-size: 42px;
+
+    font-weight: bold;
+
+    color: #ff4c91;
+
+    margin: 20px 0;
+}
+
+.final {
+    color: #dddddd;
+
+    font-size: 17px;
+
+    line-height: 1.6;
+}
+
+.marca {
+    position: fixed;
+
+    bottom: 7px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    font-size: 10px;
+
+    color:
+        rgba(255, 255, 255, 0.3);
+}
+
+@media (max-width: 600px) {
+
+    .painel {
+        padding: 30px 18px;
+
+        border-radius: 20px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    p {
+        font-size: 16px;
+    }
+
+    button {
+        width: 100%;
+
+        max-width: 280px;
+
+        min-height: 50px;
+    }
+
+    .compatibilidade {
+        font-size: 36px;
+    }
+
+}
+
+@media (max-width: 350px) {
+
+    .painel {
+        padding:
+            25px 15px;
+    }
+
+    h1 {
+        font-size:
+            21px;
+    }
+
+    p {
+        font-size:
+            14px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="painel">
+
+
+    <!-- TELA INICIAL -->
+
+    <div id="inicio">
+
+        <h1>
+            📱 Seu celular foi analisado
+        </h1>
+
+        <p>
+            Detectamos algumas informações
+            extremamente importantes.
+        </p>
+
+        <p>
+            Não sabemos exatamente quais,
+            mas aparentemente é sério. 😂
+        </p>
+
+        <button id="iniciar">
+
+            INICIAR ANÁLISE 🔍
+
+        </button>
+
+    </div>
+
+
+    <!-- TELA DE ANÁLISE -->
+
+    <div id="analise">
+
+        <h1>
+            🔍 Analisando...
+        </h1>
+
+        <div class="barra">
+
+            <div
+                class="progresso"
+                id="progresso"
+            ></div>
+
+        </div>
+
+        <p id="status">
+
+            Preparando análise...
+
+        </p>
+
+    </div>
+
+
+    <!-- RESULTADO -->
+
+    <div id="resultado">
+
+        <h1>
+            ✅ ANÁLISE CONCLUÍDA
+        </h1>
+
+        <p>
+            Compatibilidade com Pedro:
+        </p>
+
+        <div class="compatibilidade">
+
+            99,8% ❤️
+
+        </div>
+
+        <p class="final">
+
+            Resultado oficial:
+            você é oficialmente uma
+            pessoa importante para Pedro. ❤️
+
+            <br><br>
+
+            Infelizmente não encontramos
+            uma maneira de cancelar isso. 😂
+
+        </p>
+
+        <button id="finalizar">
+
+            ACEITAR MEU DESTINO 😂
+
+        </button>
+
+    </div>
+
+
+</div>
+
+
+<div class="marca">
+
+    Feita por Pedro
+
+</div>
+
+
+<script>
+
+
+/* ELEMENTOS */
+
+const inicio =
+    document.getElementById(
+        "inicio"
+    );
+
+const analise =
+    document.getElementById(
+        "analise"
+    );
+
+const resultado =
+    document.getElementById(
+        "resultado"
+    );
+
+const iniciar =
+    document.getElementById(
+        "iniciar"
+    );
+
+const progresso =
+    document.getElementById(
+        "progresso"
+    );
+
+const status =
+    document.getElementById(
+        "status"
+    );
+
+const finalizar =
+    document.getElementById(
+        "finalizar"
+    );
+
+
+/* ETAPAS */
+
+const etapas = [
+
+    "🔍 Analisando dispositivo...",
+
+    "📸 Verificando fotos...",
+
+    "🧠 Analisando personalidade...",
+
+    "🤨 Calculando nível de doideira...",
+
+    "❤️ Procurando compatibilidade com Pedro...",
+
+    "🚨 Encontramos algo suspeito...",
+
+    "📊 Finalizando análise..."
+
+];
+
+
+/* COMEÇAR */
+
+iniciar.addEventListener(
+    "click",
+    iniciarAnalise
+);
+
+
+/* ANÁLISE LENTA */
+
+function iniciarAnalise() {
+
+
+    inicio.style.display =
+        "none";
+
+    analise.style.display =
+        "block";
+
+
+    let porcentagem = 0;
+
+    let etapaAtual = 0;
+
+
+    /*
+       A cada 800ms a barra
+       avança um pouco.
+    */
+
+    const intervalo =
+        setInterval(
+            function() {
+
+
+                /*
+                   Avanço pequeno,
+                   deixando a barra
+                   bem mais lenta.
+                */
+
+                porcentagem +=
+                    Math.floor(
+                        Math.random() * 3
+                    ) + 1;
+
+
+                if (
+                    porcentagem >= 100
+                ) {
+
+                    porcentagem = 100;
+
+                }
+
+
+                progresso.style.width =
+                    porcentagem + "%";
+
+
+                /*
+                   Troca as mensagens
+                   mais devagar.
+                */
+
+                const novaEtapa =
+                    Math.min(
+                        Math.floor(
+                            porcentagem /
+                            (
+                                100 /
+                                etapas.length
+                            )
+                        ),
+                        etapas.length - 1
+                    );
+
+
+                if (
+                    novaEtapa !==
+                    etapaAtual
+                ) {
+
+                    etapaAtual =
+                        novaEtapa;
+
+
+                    status.style.opacity =
+                        "0";
+
+
+                    setTimeout(
+                        function() {
+
+                            status.textContent =
+                                etapas[etapaAtual];
+
+                            status.style.opacity =
+                                "1";
+
+                        },
+                        400
+                    );
+
+                }
+
+
+                /*
+                   Quando chegar em 100%.
+                */
+
+                if (
+                    porcentagem >= 100
+                ) {
+
+                    clearInterval(
+                        intervalo
+                    );
+
+
+                    status.style.opacity =
+                        "0";
+
+
+                    setTimeout(
+                        function() {
+
+                            status.textContent =
+                                "✅ Análise concluída.";
+
+                            status.style.opacity =
+                                "1";
+
+                        },
+                        500
+                    );
+
+
+                    setTimeout(
+                        mostrarResultado,
+                        1800
+                    );
+
+                }
+
+
+            },
+
+            800
+        );
+
+}
+
+
+/* RESULTADO */
+
+function mostrarResultado() {
+
+    analise.style.display =
+        "none";
+
+    resultado.style.display =
+        "block";
+
+}
+
+
+/* BOTÃO FINAL */
+
+finalizar.addEventListener(
+    "click",
+    function() {
+
+        document.querySelector(
+            ".painel"
+        ).innerHTML = `
+
+            <h1>
+                😂 Pronto.
+            </h1>
+
+            <p>
+                Agora você já sabe.
+            </p>
+
+            <p>
+                Não adianta fugir.
+                O resultado foi registrado
+                oficialmente. ❤️
+            </p>
+
+        `;
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>
